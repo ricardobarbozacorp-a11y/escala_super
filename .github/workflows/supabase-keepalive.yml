@@ -16,23 +16,12 @@ jobs:
         env:
           SUPABASE_KEY: sb_publishable_C2jgVYYxq2G4uc14vvky8A_6eG9Dhnw
         run: |
-          if [ -z "$SUPABASE_KEY" ]; then
-            echo "ERRO: Secret SUPABASE_KEY não configurado."
-            exit 1
-          fi
-
-          HTTP_CODE=$(curl -sS \
+          curl --fail-with-body --show-error --silent \
+            --retry 3 \
             --max-time 30 \
-            -o resposta.json \
-            -w "%{http_code}" \
-            "https://qehxnainrvvcmhdclsxd.supabase.co/rest/v1/supervisores?select=id&limit=1" \
-            -H "apikey: $SUPABASE_KEY")
+            "https://qehxnainrvvcmhdclsxd.supabase.co/rest/v1/keepalive?select=status&id=eq.1" \
+            -H "apikey: $SUPABASE_KEY"
 
-          echo "Código HTTP: $HTTP_CODE"
+          echo ""
+          echo "Supabase conectado com sucesso!"
 
-          if [ "$HTTP_CODE" = "200" ]; then
-            echo "Supabase conectado com sucesso!"
-          else
-            cat resposta.json
-            exit 1
-          fi
