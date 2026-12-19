@@ -1,1 +1,22 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Consultar Supabase
+        env:
+          SUPABASE_URL: https://qehxnainrvvcmhdclsxd.supabase.co
+          SUPABASE_KEY: sb_publishable_C2jgVYYxq2G4uc14vvky8A_6eG9Dhnw
+        run: |
+          curl --fail-with-body --retry 3 --max-time 30 \
+            "$SUPABASE_URL/rest/v1/supervisores?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY"
 
