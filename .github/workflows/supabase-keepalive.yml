@@ -1,22 +1,23 @@
 name: Manter Supabase ativo
 
-on:
+"on":
   schedule:
-    - cron: '0 12 * * *'
+    - cron: "0 12 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/supabase-keepalive.yml"
 
 jobs:
-  keep-alive:
+  keepalive:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-
     steps:
       - name: Consultar Supabase
         env:
-          SUPABASE_URL: https://qehxnainrvvcmhdclsxd.supabase.co
           SUPABASE_KEY: sb_publishable_C2jgVYYxq2G4uc14vvky8A_6eG9Dhnw
         run: |
-          curl --fail-with-body --retry 3 --max-time 30 \
-            "$SUPABASE_URL/rest/v1/supervisores?select=id&limit=1" \
+          curl --fail-with-body --show-error --silent \
+            --retry 3 \
+            --max-time 30 \
+            "https://qehxnainrvvcmhdclsxd.supabase.co/rest/v1/supervisores?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY"
-
